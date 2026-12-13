@@ -1,0 +1,27 @@
+class Solution {
+    public int removeDuplicates(int[] nums) {
+        // Kiểm tra mảng rỗng (phòng trường hợp test ngoài LeetCode)
+    if (nums == null || nums.length == 0) {
+        return 0;
+    }
+
+    // Biến k vừa đếm số phần tử không trùng, vừa làm vị trí (index) để ghi đè phần tử mới.
+    // Gán k = 1 vì phần tử đầu tiên (nums[0]) luôn được giữ lại.
+    int k = 1;
+
+    // Lấy tổng số phần tử của mảng
+    int n = nums.length;
+
+    // Duyệt mảng từ vị trí thứ 2 (index = 1) đến hết mảng
+    for (int i = 1; i < n; i++) {
+        // So sánh phần tử hiện tại với phần tử đứng ngay trước nó.
+        // Vì mảng đã sắp xếp tăng dần, nếu khác nhau nghĩa là tìm thấy số mới chưa trùng.
+        if (nums[i] != nums[i - 1]) {
+            // Đưa số mới tìm được vào vị trí k, sau đó tăng k lên 1 đơn vị
+            nums[k++] = nums[i];
+        }
+    }
+
+    // Trả về tổng số lượng các phần tử duy nhất (không trùng lặp)
+    return k;
+}}
