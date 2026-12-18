@@ -1,0 +1,32 @@
+class Solution {
+
+//Đề bài (LeetCode 11 - Container With Most Water):
+ //Cho mảng số nguyên h độ dài n, đại diện cho n cột thẳng đứng tại các vị trí từ 0 đến n-1.
+ //Tìm 2 cột kết hợp với trục hoành tạo thành một bình chứa được nhiều nước nhất (không nghiêng bình).
+ //Trả về lượng nước tối đa có thể chứa.
+    public int maxArea(int[] h) {
+    // Khởi tạo con trỏ trái ở đầu mảng (vị trí 0)
+    int l = 0;
+    // Khởi tạo con trỏ phải ở cuối mảng (vị trí n - 1)
+    int r = h.length - 1;
+    // Biến lưu trữ diện tích (lượng nước) lớn nhất tìm được
+    int best = 0;
+
+    // Lặp cho đến khi hai con trỏ gặp nhau
+    while (l < r) {
+        // Tính diện tích: chiều cao lấy cột thấp hơn (nước không tràn) * chiều rộng (r - l)
+        int area = Math.min(h[l], h[r]) * (r - l);
+        // Cập nhật diện tích lớn nhất nếu diện tích hiện tại lớn hơn
+        best = Math.max(best, area);
+
+        // Giữ lại cột cao hơn và dịch chuyển con trỏ ở cột thấp hơn để tìm cơ hội có cột cao hơn
+        if (h[l] < h[r]) {
+            l++; // Dịch con trỏ trái sang phải
+        } else {
+            r--; // Dịch con trỏ phải sang trái
+        }
+    }
+    // Trả về lượng nước tối đa có thể chứa
+    return best;
+}
+}
