@@ -1,0 +1,28 @@
+class Solution {
+    public int maxSubArray(int[] nums) {
+    
+// Đề bài (Tóm tắt)
+
+// Cho một mảng số nguyên nums. Hãy tìm một mảng con liên tiếp (chứa ít nhất 1 phần tử) có tổng lớn nhất và trả về tổng đó.
+// • Ví dụ: nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4] 
+//=> Mảng con [4, -1, 2, 1] có tổng lớn nhất là 6.
+
+    // Khởi tạo tổng mảng con kết thúc tại vị trí hiện tại bằng phần tử đầu tiên
+    int cur = nums[0]; 
+    
+    // Khởi tạo tổng lớn nhất tìm được bằng phần tử đầu tiên
+    int best = nums[0]; 
+
+    // Duyệt từ phần tử thứ 2 đến hết mảng
+    for (int i = 1; i < nums.length; i++) {
+        // Chọn giữ lại tổng cũ cộng tiếp (cur + nums[i]) hay bỏ cũ bắt đầu mới từ nums[i]
+        cur = Math.max(nums[i], cur + nums[i]); 
+        
+        // Cập nhật kỷ lục tổng lớn nhất nếu tổng hiện tại (cur) vượt qua best
+        best = Math.max(best, cur); 
+    }
+
+    // Trả về tổng mảng con lớn nhất
+    return best; 
+}
+}
